@@ -2,8 +2,8 @@
 
 using System.ComponentModel.Design;
 using System.Reflection.PortableExecutable;
-Dictionary<int, Equipo> equipos = new Dictionary<int, Equipo>();
-int cod;
+Dictionary<string, Equipo> equipos = new Dictionary<string, Equipo>();
+string cod;
 int lim;
 int opcion;
 do
@@ -28,8 +28,8 @@ do
             if (lim > 0) 
             { for (int i = 0; i < lim; i++)
                 {
-                    Console.WriteLine($"ingresar codigo del equipo {i + 1}"); int.TryParse(Console.ReadLine(), out cod);
-                    if (!equipos.ContainsKey(cod)&& cod>0)
+                    Console.WriteLine($"ingresar codigo del equipo {i + 1}"); cod = Console.ReadLine();
+                    if (!equipos.ContainsKey(cod))
                     {
                         Equipo e = new Equipo(); e.Registrar(cod);
                         equipos[cod]= e;
@@ -43,8 +43,8 @@ do
             if (equipos.Count == 0) { Console.WriteLine("no hay equipos registrados"); }
             else
             {
-                Console.WriteLine($"ingresar codigo del equipo a modificar"); int.TryParse(Console.ReadLine(), out cod);
-                if (equipos.ContainsKey(cod) && cod > 0)
+                Console.WriteLine($"ingresar codigo del equipo a modificar"); cod = Console.ReadLine();
+                if (equipos.ContainsKey(cod))
                 {
                     Equipo e = new Equipo(); e.Registrar(cod);
                     equipos[cod] = e;
@@ -56,8 +56,8 @@ do
             if (equipos.Count == 0) { Console.WriteLine("no hay equipos registrados"); }
             else
             {
-                Console.WriteLine($"ingresar codigo del equipo a Eliminar"); int.TryParse(Console.ReadLine(), out cod);
-                if (equipos.ContainsKey(cod) && cod > 0)
+                Console.WriteLine($"ingresar codigo del equipo a Eliminar"); cod = Console.ReadLine();
+                if (equipos.ContainsKey(cod))
                 {
                     equipos.Remove(cod); Console.WriteLine("codigo eliminado");
                 }
@@ -68,8 +68,8 @@ do
             if (equipos.Count == 0) { Console.WriteLine("no hay equipos registrados"); }
             else
             {
-                Console.WriteLine($"ingresar codigo del equipo a buscar"); int.TryParse(Console.ReadLine(), out cod);
-                if (equipos.ContainsKey(cod) && cod > 0)
+                Console.WriteLine($"ingresar codigo del equipo a buscar"); cod = Console.ReadLine();
+                if (equipos.ContainsKey(cod))
                 {
                     equipos[cod].Mostrar();
                 }
@@ -80,7 +80,7 @@ do
             if (equipos.Count == 0) { Console.WriteLine("no hay equipos registrados"); }
             else
             {
-                foreach (KeyValuePair<int, Equipo> item in equipos)
+                foreach (KeyValuePair<string, Equipo> item in equipos)
                 {
                     item.Value.Mostrar();
                 }
@@ -97,7 +97,7 @@ while (opcion!=11); Console.WriteLine("hasta luego");
 
 class Equipo
 {
-    public int codigo;
+    public string codigo;
     public string nombre;
     public string tipo;
     public int costohoras;
@@ -114,7 +114,7 @@ class Equipo
         horas += horasrecarga;
         return horas;
     }
-    public void Registrar(int cod1)
+    public void Registrar(string cod1)
     {
         
         {codigo = cod1;
